@@ -1,0 +1,52 @@
+{
+  "mcpProxy": {
+    "baseURL": "http://0.0.0.0:8000",
+    "addr": ":8000",
+    "name": "Altare MCP Hub",
+    "version": "1.0.0",
+    "type": "streamable-http",
+    "startupGracePeriod": "30s",
+    "options": {
+      "panicIfInvalid": false,
+      "logEnabled": true,
+      "autoReconnect": true,
+      "pingInterval": "30s",
+      "reconnectInterval": "15s"
+    }
+  },
+  "mcpServers": {
+    "kali": {
+      "command": "kali-mcp-server",
+      "args": ["--transport", "stdio"],
+      "timeout": "300s"
+    },
+    "fetch": {
+      "command": "mcp-server-fetch",
+      "args": [],
+      "timeout": "60s"
+    },
+    "duckduckgo": {
+      "command": "duckduckgo-mcp-server",
+      "args": [],
+      "timeout": "60s"
+    },
+    "sequential-thinking": {
+      "command": "mcp-server-sequential-thinking",
+      "args": [],
+      "timeout": "60s"
+    },
+    "memory": {
+      "command": "mcp-server-memory",
+      "args": [],
+      "env": {
+        "MEMORY_FILE_PATH": "/data/memory.jsonl"
+      },
+      "timeout": "60s"
+    },
+    "time": {
+      "command": "mcp-server-time",
+      "args": [],
+      "timeout": "30s"
+    }
+  }
+}
